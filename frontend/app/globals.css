@@ -1,0 +1,373 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN SYSTEM: BASE STYLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background-color: #1a1a1a;
+  color: #e8e8e8;
+  line-height: 1.5;
+}
+
+/* ============================================
+   TYPOGRAPHY SYSTEM
+   ============================================ */
+
+h1 {
+  @apply text-heading-1 text-text-light;
+}
+
+h2 {
+  @apply text-heading-2 text-text-light;
+}
+
+h3 {
+  @apply text-heading-3 text-text-light;
+}
+
+p {
+  @apply text-body text-text-light;
+}
+
+small {
+  @apply text-caption text-text-medium;
+}
+
+/* ============================================
+   INTERACTIVE ELEMENTS
+   ============================================ */
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: all 200ms ease-in-out;
+  
+  /* Ensure minimum touch target size */
+  min-height: 44px;
+  min-width: 44px;
+  
+  /* Prevent text selection on double-tap */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Range input styling */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #2d2d2d;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #d4af37;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 200ms ease-in-out;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  background: #f5f5f0;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #d4af37;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 200ms ease-in-out;
+}
+
+input[type='range']::-moz-range-thumb:hover {
+  background: #f5f5f0;
+}
+
+/* ============================================
+   FOCUS & ACCESSIBILITY
+   ============================================ */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+/* Enhanced focus for range inputs */
+input[type='range']:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 4px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  body {
+    color: #ffffff;
+  }
+  
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline-width: 3px;
+  }
+  
+  /* Increase border contrast in high contrast mode */
+  button,
+  input,
+  textarea,
+  select {
+    border: 1px solid #ffffff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Skip to main content link for keyboard navigation */
+.skip-to-main {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #d4af37;
+  color: #1a1a1a;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+  font-weight: bold;
+}
+
+.skip-to-main:focus {
+  top: 0;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN UTILITIES
+   ============================================ */
+
+/* Mobile-first approach */
+@media (max-width: 640px) {
+  /* Increase touch targets on small screens */
+  button {
+    min-height: 48px;
+  }
+  
+  /* Adjust padding for mobile */
+  main {
+    padding: 16px;
+  }
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1024px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+/* ============================================
+   COMPONENT UTILITIES
+   ============================================ */
+
+/* Button variants */
+.btn-primary {
+  @apply bg-accent-gold text-dark-bg font-bold py-3 px-6 rounded-lg hover:bg-accent-ivory transition-colors duration-200 min-h-touch;
+}
+
+.btn-secondary {
+  @apply bg-dark-secondary text-text-light font-bold py-3 px-6 rounded-lg border border-text-medium hover:bg-dark-secondary/80 transition-colors duration-200 min-h-touch;
+}
+
+.btn-tertiary {
+  @apply bg-dark-bg text-text-light font-bold py-3 px-6 rounded-lg border border-text-medium hover:bg-dark-bg/80 transition-colors duration-200 min-h-touch;
+}
+
+/* Card styles */
+.card {
+  @apply bg-dark-secondary rounded-lg p-6 border border-dark-tertiary;
+}
+
+.card-hover {
+  @apply card hover:border-accent-gold transition-colors duration-200;
+}
+
+/* Loading animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 1.5s linear infinite;
+}
+
+/* Fade in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 300ms ease-in-out;
+}
+
+/* Slide in from bottom animation */
+@keyframes slide-in-from-bottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-from-bottom {
+  animation: slide-in-from-bottom 300ms ease-out;
+}
+
+/* ============================================
+   LAYOUT UTILITIES
+   ============================================ */
+
+/* Full screen container */
+.screen {
+  @apply min-h-screen flex flex-col;
+}
+
+/* Centered content */
+.center-content {
+  @apply flex items-center justify-center;
+}
+
+/* Safe area padding for notched devices */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus visible utility for custom focus styles */
+.focus-visible-ring {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+/* Ensure proper focus order and keyboard navigation */
+[tabindex]:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+/* ============================================
+   DARK MODE SPECIFIC STYLES
+   ============================================ */
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Ensure proper contrast in dark mode */
+.dark body {
+  background-color: #1a1a1a;
+  color: #e8e8e8;
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  button,
+  a {
+    display: none;
+  }
+}
