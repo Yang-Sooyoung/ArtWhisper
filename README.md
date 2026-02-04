@@ -20,8 +20,8 @@
 ### 3. 음성 가이드 (TTS)
 - **자연스러운 음성 생성**: Google Cloud Text-to-Speech 활용
 - **톤별 음성 차별화**:
-  - 큐레이터: 남성 음성 (정중하고 차분한 톤)
-  - 스토리텔러: 여성 음성 (감정적이고 매력적인 톤)
+  - 큐레이터: 정중하고 차분한 톤
+  - 스토리텔러: 감정적이고 매력적인 톤
 - **다국어 음성**: 한국어/영어 지원
 
 ### 4. 사용자 경험
@@ -47,7 +47,7 @@
   - Google Cloud Vision API (이미지 인식)
   - Google Cloud Text-to-Speech (음성 생성)
 
-### Infrastructure
+### Infrastructure (추후 필요시 디벨롭 예정)
 - **Database**: 없음 (Stateless 아키텍처)
 - **File Storage**: 로컬 파일 시스템 (프로덕션에서는 Cloud Storage 권장)
 - **Deployment**: 자유 (Node.js + Next.js 지원 플랫폼)
@@ -86,7 +86,7 @@ ArtWhisper/
 ### 사전 요구사항
 - Node.js 18+ 
 - npm 또는 yarn
-- Google Cloud 계정 (Gemini API, Cloud Vision, Cloud TTS)
+- Google Cloud 계정 (Gemini API, Cloud TTS)
 
 ### 1. 저장소 클론
 ```bash
@@ -117,7 +117,6 @@ LLM_API_KEY=your_gemini_api_key
 2. 새 프로젝트 생성
 3. 다음 API 활성화:
    - Gemini API
-   - Cloud Vision API
    - Cloud Text-to-Speech API
 4. 서비스 계정 생성 및 JSON 키 다운로드
 5. `backend/service-account-key.json`에 저장
@@ -213,23 +212,6 @@ Body:
 - 이미지 압축 (JPEG 90% 품질)
 - 음성 스트리밍 지원
 - 캐싱 전략
-
-## 📄 라이선스
-
-MIT License
-
-## 👨‍💻 개발자
-
-- **프로젝트**: ArtWhisper
-- **개발 기간**: 2024-2025
-
-## 🤝 기여
-
-버그 리포트 및 기능 제안은 Issues를 통해 제출해주세요.
-
-## 📞 지원
-
-문제가 발생하면 Issues 탭에서 새로운 이슈를 생성해주세요.
 
 ---
 
